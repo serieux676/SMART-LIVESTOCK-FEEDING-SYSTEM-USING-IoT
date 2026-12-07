@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Livestock Feeding System</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#10243a;color:#243447}
+.slide{
+ display:none;min-height:100vh;padding:65px 8%;
+ background:#fff;position:relative;
+}
+.slide.active{display:flex;flex-direction:column;justify-content:center}
+.cover{background:linear-gradient(135deg,#10243a,#1769aa);color:white}
+h1{font-size:clamp(38px,6vw,65px);margin:15px 0}
+h2{font-size:38px;color:#1769aa;margin-bottom:25px}
+h3{color:#1769aa}
+p,li{font-size:20px;line-height:1.6}
+.subtitle{font-size:24px;color:#d8eafa}
+.tag{display:inline-block;background:#1c9362;color:white;padding:10px 18px;border-radius:25px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.card{background:#f0f6fa;padding:22px;border-radius:14px;border-left:5px solid #1769aa}
+.card.green{border-color:#1c9362}
+.diagram{background:#f0f6fa;padding:20px;border-radius:15px;text-align:center}
+.part{padding:15px;background:#dceaf5;border:2px solid #1769aa;border-radius:10px;margin:8px auto;max-width:420px;font-weight:bold}
+.arrow{font-size:28px;color:#1769aa}
+.servo{background:#dff5eb;border-color:#1c9362}
+.weight{background:#fff2d8;border-color:#d59a27}
+.controls{position:fixed;bottom:20px;left:0;right:0;display:flex;justify-content:center;gap:15px;z-index:5}
+button{border:0;padding:13px 24px;border-radius:25px;background:#1769aa;color:white;font-size:16px;cursor:pointer}
+button:hover{background:#1c9362}
+.counter{position:fixed;top:15px;right:25px;color:#fff;background:#1769aa;padding:9px 15px;border-radius:20px;z-index:5}
+.small{font-size:15px;color:#617386}
+.cover .small{color:#d8eafa}
+@media(max-width:650px){
+ .slide{padding:55px 7% 100px}
+ .grid{grid-template-columns:1fr}
+ h2{font-size:29px}
+ p,li{font-size:17px}
+}
+@media print{
+ body{background:white}
+ .slide{display:flex!important;min-height:100vh;page-break-after:always}
+ .controls,.counter{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="counter" id="counter">1 / 9</div>
+
+<!-- SLIDE 1 -->
+<section class="slide cover active">
+ <p class="tag">IoT PROJECT PRESENTATION</p>
+ <h1>SMART LIVESTOCK<br>FEEDING SYSTEM</h1>
+ <p class="subtitle">Automatic and Manual Feeding Using ESP32</p>
+ <p class="small">A smart system for measuring and delivering livestock feed.</p>
+ <p class="small">Project Presentation</p>
+</section>
+
+<!-- SLIDE 2 -->
+<section class="slide">
+ <h2>1. Introduction</h2>
+ <p>
+ Smart Livestock Feeding System is an IoT-based project designed
+ to automate livestock feeding and control the quantity of food
+ delivered to animals.
+ </p>
+ <div class="grid">
+  <div class="card">
+   <h3>Problem</h3>
+   <p>Manual feeding may take time and can result in inconsistent food quantities.</p>
+  </div>
+  <div class="card green">
+   <h3>Solution</h3>
+   <p>A smart system that measures feed and delivers it automatically or manually.</p>
+  </div>
+ </div>
+</section>
+
+<!-- SLIDE 3 -->
+<section class="slide">
+ <h2>2. Project Objectives</h2>
+ <ul>
+  <li>To automate livestock feeding.</li>
+  <li>To measure the quantity of feed accurately.</li>
+  <li>To allow users to schedule feeding times.</li>
+  <li>To provide manual feeding through a web dashboard.</li>
+  <li>To store feeding history in a database.</li>
+ </ul>
+</section>
+
+<!-- SLIDE 4 -->
+<section class="slide">
+ <h2>3. Physical System Design</h2>
+ <p>This is the proposed arrangement of the physical prototype.</p>
+ <div class="diagram">
+  <div class="part">FOOD STORAGE HOPPER<br><span class="small">Stores animal feed</span></div>
+  <div class="arrow">↓</div>
+  <div class="part servo">SERVO MOTOR 1 – FILLING GATE</div>
+  <div class="arrow">↓</div>
+  <div class="part weight">WEIGHING CUP<br>LOAD CELL + HX711</div>
+  <div class="arrow">↓</div>
+  <div class="part servo">SERVO MOTOR 2 – RELEASE GATE</div>
+  <div class="arrow">↓</div>
+  <div class="part">FEEDING TROUGH<br><span class="small">Receives measured feed</span></div>
+ </div>
+ <p class="small">Conceptual diagram – physical prototype design.</p>
+</section>
+
+<!-- SLIDE 5 -->
+<section class="slide">
+ <h2>4. Main Components</h2>
+ <div class="grid">
+  <div class="card"><h3>ESP32</h3><p>Main controller of the system. Connects to Wi-Fi and controls the feeding process.</p></div>
+  <div class="card green"><h3>Two Servo Motors</h3><p>Servo 1 controls feed entering the weighing cup. Servo 2 releases measured feed.</p></div>
+  <div class="card"><h3>Load Cell + HX711</h3><p>Measures the weight of feed inside the weighing cup.</p></div>
+  <div class="card green"><h3>RTC DS3231</h3><p>Keeps time and supports scheduled feeding.</p></div>
+  <div class="card"><h3>Wi-Fi</h3><p>Allows communication between ESP32 and the web application.</p></div>
+  <div class="card green"><h3>Hopper and Trough</h3><p>Stores feed and receives the measured food.</p></div>
+ </div>
+</section>
+
+<!-- SLIDE 6 -->
+<section class="slide">
+ <h2>5. Feeding Modes</h2>
+ <div class="grid">
+  <div class="card">
+   <h3>Automatic Mode</h3>
+   <ol>
+    <li>User sets feeding time and quantity.</li>
+    <li>RTC DS3231 checks the time.</li>
+    <li>ESP32 starts feeding when the scheduled time arrives.</li>
+    <li>The system measures and releases the feed.</li>
+   </ol>
+  </div>
+  <div class="card green">
+   <h3>Manual Mode</h3>
+   <ol>
+    <li>User enters the required quantity.</li>
+    <li>User clicks Feed Now on the dashboard.</li>
+    <li>ESP32 controls both servo motors.</li>
+    <li>The measured feed is delivered to the trough.</li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+<!-- SLIDE 7 -->
+<section class="slide">
+ <h2>6. How the System Works</h2>
+ <ol>
+  <li>User selects a feeding mode and enters the target quantity.</li>
+  <li>ESP32 checks the command or scheduled feeding time.</li>
+  <li>Servo 1 opens and allows feed into the weighing cup.</li>
+  <li>Load Cell and HX711 measure the feed weight.</li>
+  <li>When the target quantity is reached, Servo 1 closes.</li>
+  <li>Servo 2 opens and releases the measured feed.</li>
+  <li>The feeding record is saved in the database.</li>
+ </ol>
+ <div class="card green">
+  <h3>Example: 500 grams</h3>
+  <p>The system measures 500 g of feed, closes the filling gate, then opens the release gate to deliver the feed into the trough.</p>
+ </div>
+</section>
+
+<!-- SLIDE 8 -->
+<section class="slide">
+ <h2>7. Software and Database</h2>
+ <div class="grid">
+  <div class="card">
+   <h3>Web Application</h3>
+   <ul>
+    <li>HTML – page structure</li>
+    <li>CSS – page design</li>
+    <li>JavaScript – interactions</li>
+    <li>PHP – server-side communication</li>
+   </ul>
+  </div>
+  <div class="card green">
+   <h3>Database and Controller</h3>
+   <ul>
+    <li>MySQL – stores feeding records</li>
+    <li>ESP32 – controls hardware</li>
+    <li>Wi-Fi – communication</li>
+    <li>RTC – feeding schedule</li>
+   </ul>
+  </div>
+ </div>
+ <p>Feeding history can include date, time, feeding mode, requested quantity, measured quantity and status.</p>
+</section>
+
+<!-- SLIDE 9 -->
+<section class="slide cover">
+ <p class="tag">CONCLUSION</p>
+ <h1>SMARTER FEEDING.<br>BETTER CONTROL.</h1>
+ <p class="subtitle">
+ This project aims to improve livestock feeding through
+ automatic measurement, scheduled feeding and manual control.
+ </p>
+ <h2 style="color:white">THANK YOU!</h2>
+</section>
+
+<div class="controls">
+ <button onclick="previousSlide()">← Previous</button>
+ <button onclick="nextSlide()">Next →</button>
+</div>
+
+<script>
+let current = 0;
+const slides = document.querySelectorAll(".slide");
+
+function showSlide(number) {
+ slides[current].classList.remove("active");
+ current = (number + slides.length) % slides.length;
+ slides[current].classList.add("active");
+ document.getElementById("counter").textContent =
+ (current + 1) + " / " + slides.length;
+}
+
+function nextSlide() {
+ showSlide(current + 1);
+}
+
+function previousSlide() {
+ showSlide(current - 1);
+}
+
+document.addEventListener("keydown", function(event) {
+ if(event.key === "ArrowRight") nextSlide();
+ if(event.key === "ArrowLeft") previousSlide();
+});
+</script>
+
+</body>
+</html>
